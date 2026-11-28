@@ -1,0 +1,16 @@
+# OS / editor
+.DS_Store
+Thumbs.db
+*.swp
+.vscode/
+.idea/
+# local / build leftovers
+node_modules/
+*.log
+.env
+.env.*
+*.zip
+# design working files never belong in this repo
+*.psd
+*.ai
+*.PNG
