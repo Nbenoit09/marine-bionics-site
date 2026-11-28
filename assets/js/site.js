@@ -11,7 +11,7 @@
   var vids=[].slice.call(d.querySelectorAll('video[data-src]'));
   if(!reduce&&!save){
     var vio=new IntersectionObserver(function(es){es.forEach(function(e){var v=e.target;
-      if(e.isIntersecting){if(!v.src){v.src=v.dataset.src;} var p=v.play(); if(p&&p.catch)p.catch(function(){});}
+      if(e.isIntersecting){if(v.dataset.userPaused==='1')return; if(!v.src){v.src=v.dataset.src;} var p=v.play(); if(p&&p.catch)p.catch(function(){});}
       else if(v.src){v.pause();}
     })},{threshold:.15});
     vids.forEach(function(v){vio.observe(v)});
@@ -21,8 +21,9 @@
     var v=d.getElementById(b.getAttribute('aria-controls'));
     if(reduce||save||!v){b.hidden=true;return;}
     b.addEventListener('click',function(){
-      if(v.paused){v.play();b.textContent='Pause motion';b.setAttribute('aria-pressed','false');}
-      else{v.pause();b.textContent='Play motion';b.setAttribute('aria-pressed','true');}
+      var on=b.getAttribute('aria-pressed')!=='true';
+      if(on){v.dataset.userPaused='1';v.pause();b.textContent='Play motion';b.setAttribute('aria-pressed','true');}
+      else{v.dataset.userPaused='';if(!v.src){v.src=v.dataset.src;}var p=v.play();if(p&&p.catch)p.catch(function(){});b.textContent='Pause motion';b.setAttribute('aria-pressed','false');}
     });
   });
   // ---- waitlist (production). Endpoint lives in assets/js/config.js. No success message unless the provider confirms. ----

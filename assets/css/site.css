@@ -128,7 +128,7 @@ section{position:relative}
 .form input:focus{outline:none}
 .form:focus-within{border-color:#fff}
 .form button{background:transparent;border:0;color:#fff;font:400 12px var(--sans);letter-spacing:.2em;text-transform:uppercase;cursor:pointer;padding:0 6px}
-.consent{font-size:12.5px;color:rgba(236,235,246,.72);max-width:520px;margin:0 auto}
+.consent{font-size:14px;color:rgba(236,235,246,.72);max-width:520px;margin:0 auto}
 .form-msg{min-height:1.6em;font-size:14px;margin-top:14px}
 
 /* footer */
@@ -270,3 +270,11 @@ section{position:relative}
 .simple p{font-size:18px}
 .simple .btn{margin-top:28px}
 .acc .inci{font-size:14px;line-height:1.7;letter-spacing:.01em}
+
+/* ---- v4.1 ---- */
+.form input:focus-visible{outline:2px solid #fff;outline-offset:4px}
+.motion-toggle:focus-visible{outline:2px solid #fff;outline-offset:3px}
+.band .motion-toggle{top:auto;bottom:24px}
+.ai-note{position:absolute;right:var(--gutter);bottom:max(56px,calc(100% - 100vh + 64px));z-index:2;margin:0;font:400 11px/1.3 var(--sans);letter-spacing:.06em;color:rgba(246,243,236,.82);text-shadow:0 1px 6px rgba(0,0,0,.35)}
+.ai-disclosure{font-size:12.5px;line-height:1.5;color:var(--muted);margin:28px 0 0}
+@media (max-width:760px){.ai-note{top:88px;bottom:auto;left:24px;right:auto;font-size:10.5px}.band .motion-toggle{bottom:18px}}
